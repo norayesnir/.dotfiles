@@ -34,9 +34,17 @@ return {
 			filesystem = {
 				components = {
 					harpoon_index = function(config, node, _)
-						local Marked = require("harpoon.mark")
+						local harpoon = require("harpoon")
 						local path = node:get_id()
-						local success, index = pcall(Marked.get_index_of, path)
+						local success, index = pcall(function()
+							local list = harpoon:list()
+							for i, item in ipairs(list.items) do
+								if item.value == path then
+									return i
+								end
+							end
+							return nil
+						end)
 						if success and index and index > 0 then
 							return {
 								text = string.format("%d ", index),
