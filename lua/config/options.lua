@@ -31,6 +31,3 @@ vim.opt.mouse = ""
 vim.g.minianimate_disable = true
 vim.g.snacks_animate = false
 vim.g.lazyvim_animations = false
-
--- Colorscheme
-vim.cmd.colorscheme = "catppuccin"
