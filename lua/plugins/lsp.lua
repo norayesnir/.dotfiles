@@ -8,7 +8,6 @@ return {
 				"html-lsp",
 				"css-lsp",
 				"eslint-lsp",
-				"sonarlint-language-server",
 			},
 		},
 	},
@@ -80,14 +79,6 @@ return {
 				},
 				emmet_ls = {
 					flags = { debounce_text_changes = 150 },
-				},
-				sonarlint = {
-					root_dir = vim.fn.getcwd(),
-					settings = {
-						sonarlint = {
-							analyzerProperties = vim.fn.getcwd() .. "/sonar-project.properties",
-						},
-					},
 				},
 			},
 		},

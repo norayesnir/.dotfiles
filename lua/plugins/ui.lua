@@ -16,7 +16,7 @@ return {
 			"nvim-lua/plenary.nvim",
 			"nvim-tree/nvim-web-devicons",
 			"MunifTanjim/nui.nvim",
-			"theprimeagen/harpoon",
+			"ThePrimeagen/harpoon",
 		},
 		opts = {
 			source_selector = {
@@ -32,18 +32,18 @@ return {
 				},
 			},
 			filesystem = {
+				follow_current_file = {
+					enabled = true,
+				},
 				components = {
 					harpoon_index = function(config, node, _)
-						local harpoon = require("harpoon")
+						local ok, mark = pcall(require, "harpoon.mark")
+						if not ok then
+							return { text = " " }
+						end
 						local path = node:get_id()
 						local success, index = pcall(function()
-							local list = harpoon:list()
-							for i, item in ipairs(list.items) do
-								if item.value == path then
-									return i
-								end
-							end
-							return nil
+							return mark.get_index_of(path)
 						end)
 						if success and index and index > 0 then
 							return {

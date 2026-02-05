@@ -85,8 +85,8 @@ vim.keymap.set({ "n", "i" }, "<S-C-Enter>", function()
 	vim.api.nvim_win_set_cursor(0, { row, col })
 end)
 
--- Better ^
-vim.keymap.set({ "n", "i", "v" }, "<C-h>", function()
+-- Better ^ (only in insert/visual, normal mode uses Harpoon)
+vim.keymap.set({ "i", "v" }, "<C-h>", function()
 	vim.cmd("normal! ^")
 end, { desc = "Better ^" })
 
@@ -135,7 +135,27 @@ end)
 vim.keymap.set("n", "<leader>gg", ":LazyGit<CR>")
 
 -- Neotree
-vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { desc = "Open Neotree (right)" })
+vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { desc = "Open Neotree" })
 
 -- Claude code
 vim.keymap.set("n", "<leader>cp", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
+
+-- Harpoon (ThePrimeagen keybindings)
+vim.keymap.set("n", "<leader>a", function()
+	require("harpoon.mark").add_file()
+end, { desc = "Harpoon: Add file" })
+vim.keymap.set("n", "<C-e>", function()
+	require("harpoon.ui").toggle_quick_menu()
+end, { desc = "Harpoon: Open quick menu" })
+vim.keymap.set("n", "<C-h>", function()
+	require("harpoon.ui").nav_file(1)
+end, { desc = "Harpoon: Navigate to file 1" })
+vim.keymap.set("n", "<C-t>", function()
+	require("harpoon.ui").nav_file(2)
+end, { desc = "Harpoon: Navigate to file 2" })
+vim.keymap.set("n", "<C-n>", function()
+	require("harpoon.ui").nav_file(3)
+end, { desc = "Harpoon: Navigate to file 3" })
+vim.keymap.set("n", "<C-s>", function()
+	require("harpoon.ui").nav_file(4)
+end, { desc = "Harpoon: Navigate to file 4" })
