@@ -39,9 +39,9 @@ vim.keymap.set({ "n", "x" }, "X", "D")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv-gv")
 vim.keymap.set("v", "J", ":m '>+1<CR>gv-gv")
 
--- Move pageup/down with centered cursor
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+-- Move pageup/down with centered cursor (Super key: Command on Mac, Ctrl on Windows)
+vim.keymap.set("n", "<D-d>", "<C-d>zz")
+vim.keymap.set("n", "<D-u>", "<C-u>zz")
 
 -- Keep search terms in middle
 vim.keymap.set("n", "n", "nzzzv")
@@ -58,8 +58,8 @@ vim.keymap.set("n", "vig", "<cmd>normal! ggVG<cr>")
 -- Delete a word backwards
 vim.keymap.set("n", "db", 'vb"_d', { desc = "Delete a word backwards" })
 
--- Switch TMUX sessions
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
+-- Switch TMUX sessions (Super key: Command on Mac, Ctrl on Windows)
+vim.keymap.set("n", "<D-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
 
 -- Format code in buffer
 vim.keymap.set("n", "<leader>f", function()
@@ -73,35 +73,31 @@ vim.keymap.set("n", "<leader>s", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left>
 vim.keymap.set("x", "p", '"_dP')
 
 -- Enhance Enter
-vim.keymap.set({ "n", "i" }, "<C-Enter>", function()
+vim.keymap.set({ "n", "i" }, "<D-Enter>", function()
 	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
 	vim.api.nvim_put({ "" }, "l", true, true)
 	vim.api.nvim_win_set_cursor(0, { row + 1, col })
 end)
 
-vim.keymap.set({ "n", "i" }, "<S-C-Enter>", function()
+vim.keymap.set({ "n", "i" }, "<S-D-Enter>", function()
 	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
 	vim.api.nvim_put({ "" }, "l", false, true)
 	vim.api.nvim_win_set_cursor(0, { row, col })
 end)
 
--- Better ^ (only in insert/visual, normal mode uses Harpoon)
-vim.keymap.set({ "i", "v" }, "<C-h>", function()
+-- Better ^ / $
+vim.keymap.set({ "n", "i", "v" }, "<S-D-h>", function()
 	vim.cmd("normal! ^")
 end, { desc = "Better ^" })
-
-vim.keymap.set({ "n", "i", "v" }, "<C-S-h>", "<Home>")
-
--- Better $
-vim.keymap.set({ "n", "v" }, "<C-l>", "g_", { desc = "Better $" })
-vim.keymap.set("i", "<C-l>", "<End>", { desc = "Better $" })
+vim.keymap.set({ "n", "v" }, "<S-D-l>", "g_", { desc = "Better $" })
+vim.keymap.set("i", "<S-D-l>", "<End>", { desc = "Better $" })
 
 -- Scroll window one line up/down (insert mode)
-vim.keymap.set("i", "<C-e>", "<C-x><C-e>")
-vim.keymap.set("i", "<C-y>", "<C-x><C-y>")
+vim.keymap.set("i", "<D-e>", "<C-x><C-e>")
+vim.keymap.set("i", "<D-y>", "<C-x><C-y>")
 
--- Undo
-vim.keymap.set("", "<C-z>", function()
+-- Undo (Super key: Command+Z on Mac, Ctrl+Z on Windows)
+vim.keymap.set("", "<D-z>", function()
 	vim.cmd("undo")
 end, { desc = "Undo" })
 
@@ -140,22 +136,28 @@ vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { desc = "Open Neotree" 
 -- Claude code
 vim.keymap.set("n", "<leader>cp", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
 
--- Harpoon (ThePrimeagen keybindings)
+-- Window navigation (Super + HJKL)
+vim.keymap.set("n", "<D-h>", "<C-w>h", { desc = "Move to left window" })
+vim.keymap.set("n", "<D-j>", "<C-w>j", { desc = "Move to below window" })
+vim.keymap.set("n", "<D-k>", "<C-w>k", { desc = "Move to above window" })
+vim.keymap.set("n", "<D-l>", "<C-w>l", { desc = "Move to right window" })
+
+-- Harpoon (ThePrimeagen keybindings, Super key: Command on Mac, Ctrl on Windows)
 vim.keymap.set("n", "<leader>a", function()
 	require("harpoon.mark").add_file()
 end, { desc = "Harpoon: Add file" })
-vim.keymap.set("n", "<C-e>", function()
+vim.keymap.set("n", "<D-e>", function()
 	require("harpoon.ui").toggle_quick_menu()
 end, { desc = "Harpoon: Open quick menu" })
-vim.keymap.set("n", "<C-h>", function()
+vim.keymap.set("n", "<D-1>", function()
 	require("harpoon.ui").nav_file(1)
 end, { desc = "Harpoon: Navigate to file 1" })
-vim.keymap.set("n", "<C-t>", function()
+vim.keymap.set("n", "<D-2>", function()
 	require("harpoon.ui").nav_file(2)
 end, { desc = "Harpoon: Navigate to file 2" })
-vim.keymap.set("n", "<C-n>", function()
+vim.keymap.set("n", "<D-3>", function()
 	require("harpoon.ui").nav_file(3)
 end, { desc = "Harpoon: Navigate to file 3" })
-vim.keymap.set("n", "<C-s>", function()
+vim.keymap.set("n", "<D-4>", function()
 	require("harpoon.ui").nav_file(4)
 end, { desc = "Harpoon: Navigate to file 4" })

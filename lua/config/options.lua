@@ -1,7 +1,7 @@
 -- Enable EditorConfig with highest priority
 vim.g.editorconfig = true
 
--- ShaDa fix for Windows
+-- ShaDa settings
 vim.opt.shada = "!,'100,<50,s10,h"
 vim.opt.shadafile = vim.fn.stdpath("data") .. "/shada/main.shada"
 
